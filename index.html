@@ -228,10 +228,299 @@
       font-size: 13px;
     }
 
+    :root {
+      color-scheme: light;
+      --paper: #f3f6fa;
+      --panel: #fff;
+      --ink: #1d2a35;
+      --muted: #687680;
+      --navy: #17324d;
+      --gold: #d4a853;
+      --line: #e2e8ee;
+      --accent-soft: #edf4fa;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 10% 5%, rgba(52, 111, 157, 0.12), transparent 28rem),
+        radial-gradient(ellipse at 95% 35%, rgba(212, 168, 83, 0.12), transparent 24rem),
+        var(--paper);
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .page {
+      max-width: 1080px;
+      overflow: hidden;
+      border: 1px solid rgba(226, 232, 238, 0.8);
+      border-radius: 22px;
+      box-shadow: 0 28px 80px rgba(29, 42, 53, 0.14);
+    }
+
+    .header {
+      min-height: 300px;
+      grid-template-columns: 240px 1fr;
+    }
+
+    .portrait {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(212, 168, 83, 0.22), transparent 75px),
+        linear-gradient(145deg, #1d4565, #10243a);
+    }
+
+    .portrait::before,
+    .portrait::after {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .portrait::before {
+      transform: translate(-45px, 85px);
+    }
+
+    .portrait::after {
+      width: 270px;
+      height: 270px;
+      transform: translate(60px, -100px);
+    }
+
+    .portrait-mark {
+      z-index: 1;
+      width: 150px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+      transition: transform 220ms ease;
+    }
+
+    .portrait-mark:hover {
+      transform: rotate(-6deg) scale(1.05);
+    }
+
+    .identity {
+      position: relative;
+      min-width: 0;
+      padding: 58px 48px;
+      border: 0;
+      background: linear-gradient(115deg, #17324d, #214b6c);
+    }
+
+    .identity h1 {
+      color: #fff;
+    }
+
+    .identity .role {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .eyebrow {
+      color: #e5bd70;
+    }
+
+    .role::before {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin: 0 9px 2px 0;
+      border-radius: 50%;
+      background: #62d6a4;
+      box-shadow: 0 0 0 4px rgba(98, 214, 164, 0.14);
+      content: "";
+    }
+
+    .actions {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-button {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .action-button:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .action-button:focus-visible,
+    .top-nav a:focus-visible,
+    .contact a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .top-nav {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 28px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+      scrollbar-width: thin;
+    }
+
+    .top-nav a {
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 160ms ease, background 160ms ease;
+    }
+
+    .top-nav a:hover {
+      color: var(--navy);
+      background: var(--accent-soft);
+    }
+
+    .sidebar {
+      background: var(--accent-soft);
+    }
+
+    .sidebar h2 {
+      color: var(--navy);
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .main section {
+      scroll-margin-top: 82px;
+      animation: rise-in 500ms both;
+    }
+
+    .main section:nth-child(2) {
+      animation-delay: 80ms;
+    }
+
+    .main section:nth-child(3) {
+      animation-delay: 150ms;
+    }
+
+    .summary,
+    .item p {
+      color: var(--muted);
+    }
+
+    .timeline {
+      gap: 14px;
+    }
+
+    .item {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 168, 83, 0.6);
+      box-shadow: 0 10px 24px rgba(29, 42, 53, 0.07);
+    }
+
+    .skill-list li {
+      width: fit-content;
+      padding: 5px 10px;
+      border: 1px solid rgba(23, 50, 77, 0.08);
+      border-radius: 999px;
+      background: var(--panel);
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .skill-list li:hover {
+      transform: translateX(4px);
+      background: rgba(212, 168, 83, 0.18);
+    }
+
+    .contact a:hover {
+      color: #a27422;
+      text-decoration: underline;
+    }
+
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #101923;
+      --panel: #182532;
+      --ink: #e7edf2;
+      --muted: #adbac5;
+      --navy: #d9e8f4;
+      --line: #2b3b49;
+      --accent-soft: #202f3c;
+      background:
+        radial-gradient(ellipse at 10% 5%, rgba(52, 111, 157, 0.16), transparent 28rem),
+        radial-gradient(ellipse at 95% 35%, rgba(212, 168, 83, 0.08), transparent 24rem),
+        var(--paper);
+    }
+
+    body[data-theme="dark"] .sidebar h2,
+    body[data-theme="dark"] .item h3,
+    body[data-theme="dark"] .top-nav a:hover {
+      color: var(--navy);
+    }
+
+    body[data-theme="dark"] .contact a,
+    body[data-theme="dark"] .contact span {
+      color: var(--ink);
+    }
+
+    body[data-theme="dark"] .skill-list li {
+      border-color: var(--line);
+    }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     @media (max-width: 760px) {
       .page {
         width: 100%;
         margin: 0;
+        border: 0;
+        border-radius: 0;
       }
 
       .header,
@@ -244,7 +533,13 @@
       }
 
       .identity {
-        padding: 38px 28px;
+        min-height: 245px;
+        padding: 76px 28px 38px;
+      }
+
+      .actions {
+        top: 20px;
+        right: 20px;
       }
 
       .sidebar {
@@ -273,6 +568,21 @@
         grid-template-columns: 1fr;
         gap: 5px;
       }
+
+      .top-nav {
+        padding-inline: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     @media print {
@@ -284,6 +594,15 @@
         width: 100%;
         margin: 0;
         box-shadow: none;
+      }
+
+      .actions,
+      .top-nav {
+        display: none;
+      }
+
+      .item {
+        break-inside: avoid;
       }
     }
   </style>
@@ -298,15 +617,30 @@
         <p class="eyebrow">Curriculum Vitae</p>
         <h1>Zidan Ahmad</h1>
         <p class="role">WEB DEVELOPER</p>
+        <div class="actions">
+          <button class="action-button" id="theme-toggle" type="button" aria-pressed="false">
+            <span aria-hidden="true">◐</span> Mode gelap
+          </button>
+          <button class="action-button" id="print-cv" type="button">
+            <span aria-hidden="true">↓</span> Unduh CV
+          </button>
+        </div>
       </div>
     </header>
 
+    <nav class="top-nav" aria-label="Navigasi CV">
+      <a href="#profil">Profil</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#pendidikan">Pendidikan</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+
     <div class="content">
       <aside class="sidebar">
-        <div>
+        <div id="kontak">
           <h2>Kontak</h2>
           <div class="contact">
-            <span>+62 812 3456 7890</span>
+            <a href="tel:+6281234567890">+62 812 3456 7890</a>
             <a href="mailto:zidan@email.com">zidan@email.com</a>
             <span>Indonesia</span>
           </div>
@@ -333,7 +667,7 @@
       </aside>
 
       <main class="main">
-        <section>
+        <section id="profil">
           <h2>Profil</h2>
           <p class="summary">
             Pengembang web yang tertarik membuat pengalaman digital yang bersih,
@@ -342,7 +676,7 @@
           </p>
         </section>
 
-        <section>
+        <section id="pengalaman">
           <h2>Pengalaman</h2>
           <div class="timeline">
             <div class="item">
@@ -364,7 +698,7 @@
           </div>
         </section>
 
-        <section>
+        <section id="pendidikan">
           <h2>Pendidikan</h2>
           <div class="timeline">
             <div class="item">
@@ -380,5 +714,20 @@
       </main>
     </div>
   </article>
+  <script>
+    const themeToggle = document.querySelector("#theme-toggle");
+    const printButton = document.querySelector("#print-cv");
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.body.dataset.theme !== "dark";
+      document.body.dataset.theme = isDark ? "dark" : "light";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.innerHTML = isDark
+        ? '<span aria-hidden="true">☀</span> Mode terang'
+        : '<span aria-hidden="true">◐</span> Mode gelap';
+    });
+
+    printButton.addEventListener("click", () => window.print());
+  </script>
 </body>
 </html>
